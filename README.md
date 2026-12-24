@@ -40,4 +40,12 @@ La commande `npm run build` génère le site statique dans `dist/`. Chaque URL p
 - `src/styles/` et les fichiers CSS associés aux composants/pages : apparence responsive.
 - `public/assets/` : images, vidéos, polices et brochures PDF.
 
-Le formulaire de contact est archivé dans Formspree (`mjkedoyv`) via le service AR Analytics, qui peut également envoyer une notification Discord. Les démonstrations 3D restent hébergées sur leurs URLs externes d’origine.
+Le formulaire de contact est archivé dans Formspree (`mjkedoyv`) via le service AR Analytics, qui peut également envoyer une notification Discord. Les modèles 3D et les textures restent hébergés à leurs adresses d’origine.
+
+## Galerie bilingue
+
+La liste `translations` dans `src/content/mediaData.ts` indique les langues à adapter pour chaque démo. Les autres langues utilisent l’adresse d’origine. La galerie conserve la démo lors du changement de langue et recharge sa scène.
+
+Le site prépare les pages de présentation dans `scripts/gallery.ts` à partir des entrées HTML publiques vérifiées. `scripts/gallery-language.js` traduit les textes et libellés, y compris les options mises à jour après un clic. Les identifiants des commandes et les projets externes restent inchangés. Calisson conserve le paramètre `hideprice`.
+
+Si une entrée change ou devient indisponible pendant la compilation, un avertissement `[gallery]` signale le retour à l’adresse d’origine. Avant de mettre à jour l’empreinte de cette entrée, vérifier son HTML, les ressources chargées et les libellés. Tester les deux langues, la sélection des matières et des couleurs, le plein écran et la réalité augmentée sur téléphone.

@@ -20,7 +20,9 @@ function App() {
           <Route path="ar" element={<SolutionPage kind="ar" />} />
           <Route path="pricing" element={<Pricing />} />
           <Route path="partnership" element={<Partnership />} />
+          {/* Keep the same component depth so changing languages preserves the gallery selection. */}
           <Route path="demo" element={<Demo />} />
+          <Route path="en/demo" element={<Demo />} />
           <Route path="legal" element={<LegalPage kind="legal" />} />
           <Route path="privacy" element={<LegalPage kind="privacy" />} />
 
@@ -31,7 +33,6 @@ function App() {
             <Route path="ar" element={<SolutionPage kind="ar" />} />
             <Route path="pricing" element={<Pricing />} />
             <Route path="partnership" element={<Partnership />} />
-            <Route path="demo" element={<Demo />} />
             <Route path="legal" element={<LegalPage kind="legal" />} />
             <Route path="privacy" element={<LegalPage kind="privacy" />} />
           </Route>

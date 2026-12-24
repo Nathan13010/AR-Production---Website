@@ -22,14 +22,6 @@ export default function Demo() {
     return demos.filter((demo) => (demo.categories as readonly string[]).includes(filter));
   }, [filter]);
 
-  useEffect(() => {
-    if (!filteredDemos.some((demo) => demo.id === selectedId)) {
-      if (filteredDemos.length > 0) {
-        setSelectedId(filteredDemos[0].id);
-      }
-    }
-  }, [filteredDemos, selectedId]);
-
   const selectedDemo = filteredDemos.find((demo) => demo.id === selectedId) ?? filteredDemos[0] ?? demos[0];
 
   useEffect(() => {
@@ -39,6 +31,11 @@ export default function Demo() {
     window.addEventListener('keydown', onKeyDown);
     return () => { document.body.style.overflow = ''; window.removeEventListener('keydown', onKeyDown); };
   }, [fallbackFullscreen]);
+
+  const translate = selectedDemo.translations.some(language => language === locale);
+  const frameUrl = translate
+    ? `/gallery/${locale}/${selectedDemo.id}/show${new URL(selectedDemo.url).search}`
+    : selectedDemo.url;
 
   const toggleFullscreen = async () => {
     if (document.fullscreenElement) {
@@ -79,6 +76,10 @@ export default function Demo() {
                 className={`demo-filter-btn ${isActive ? 'is-active' : ''}`}
                 onClick={() => {
                   setFilter(key);
+                  if (key !== 'all' && !(selectedDemo.categories as readonly string[]).includes(key)) {
+                    const first = demos.find(demo => (demo.categories as readonly string[]).includes(key));
+                    if (first) setSelectedId(first.id);
+                  }
                   if (selectorRef.current) {
                     selectorRef.current.scrollTo({ left: 0, behavior: 'smooth' });
                   }
@@ -106,7 +107,14 @@ export default function Demo() {
         <p className="demo-selector__hint">{content.swipeHint}<ChevronRight size={15} aria-hidden="true" /></p>
 
         <div className={`demo-viewer ${fallbackFullscreen ? 'is-fallback-fullscreen' : ''}`} ref={viewerRef}>
-          <iframe key={selectedDemo.url} src={selectedDemo.url} title={`${selectedDemo.name} — ${locale === 'fr' ? 'démonstration 3D' : '3D demo'}`} allow="fullscreen; xr-spatial-tracking; camera; gyroscope; accelerometer" allowFullScreen />
+          <iframe
+            key={frameUrl}
+            src={frameUrl}
+            sandbox={translate && ['calisson', 'carter-fly-protect-w'].includes(selectedDemo.id) ? 'allow-scripts' : undefined}
+            title={`${selectedDemo.name} — ${locale === 'fr' ? 'démonstration 3D' : '3D demo'}`}
+            allow="fullscreen; xr-spatial-tracking; camera; gyroscope; accelerometer"
+            allowFullScreen
+          />
           <button className="demo-viewer__fullscreen" type="button" onClick={toggleFullscreen} aria-label={fallbackFullscreen ? content.exitFullscreen : content.fullscreen}>
             {fallbackFullscreen ? <X size={20} /> : <Expand size={20} />}<span>{fallbackFullscreen ? content.exitFullscreen : content.fullscreen}</span>
           </button>
